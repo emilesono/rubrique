@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emile Sono | Vente et Location de Guitares, Saxophones et Amplificateurs</title>
+  <meta name="description" content="Emile Sono propose plus de 50 guitares, 10 saxophones et 20 amplificateurs à la vente et à la location. Matériel révisé et réservation rapide.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Emile <span>Sono</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Accueil</a></li>
+          <li><a href="vente.html">Vente</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="cours.html">Conseils & Démos</a></li>
+          <li><a href="contact.html">Contact & Réservation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>L'exigence du son, à l'achat comme à la location</h1>
+    <p>Découvrez notre sélection rigoureuse d'instruments de musique et d'amplification pour musiciens débutants, confirmés et professionnels.</p>
+    <div>
+      <a href="vente.html" class="btn btn-gold">Voir le catalogue vente</a>
+      <a href="location.html" class="btn btn-outline">Louer un instrument</a>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item"><strong>+50</strong>Guitares en stock</div>
+      <div class="stat-item"><strong>10</strong>Saxophones révisés</div>
+      <div class="stat-item"><strong>20</strong>Amplificateurs prêts à jouer</div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-title">
+      <h2>Sélection du moment</h2>
+      <p>Nos instruments et amplificateurs phares disponibles immédiatement</p>
+    </div>
+    <div id="grille-vedette" class="grid"></div>
+  </main>
+
+  <footer>
+    <p><strong>Emile Sono</strong> — Vente & Location d'Instruments de Musique et Sonorisation</p>
+    <p class="footer-links">
+      <a href="infos.html#mentions-legales">Mentions légales</a> •
+      <a href="infos.html#confidentialite">Politique de confidentialité</a> •
+      <a href="infos.html#conditions">Conditions de vente & location</a>
+    </p>
+    <p>© 2026 Emile Sono. Tous droits réservés.</p>
+  </footer>
+
+  <script src="catalogue.js"></script>
+  <script src="app.js"></script>
+  <script>afficherCatalogue("grille-vedette", "vedette");</script>
+</body>
+</html>
