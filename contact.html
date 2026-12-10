@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Réservation d'Instrument | Emile Sono</title>
+  <meta name="description" content="Réservez par e-mail une guitare, un saxophone ou un amplificateur à l'achat ou à la location chez Emile Sono.">
+  <link rel="stylesheet" href="style.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      emailjs.init({ publicKey: "KhR8wqmHMYkG0CLnf" });
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Emile <span>Sono</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="vente.html">Vente</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="cours.html">Conseils & Démos</a></li>
+          <li><a href="contact.html" class="active">Contact & Réservation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-title">
+      <h1>Contact & Réservation</h1>
+      <p>Réservez un instrument à l'achat, à la location ou demandez un essai en quelques clics</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="info-box">
+        <h3>Coordonnées Emile Sono</h3>
+        <p style="margin: 1rem 0;">Notre équipe traite vos demandes de réservation et vous répond rapidement par e-mail.</p>
+        <p><strong>Adresse :</strong> <span id="info-adresse">14 Rue de la Musique, Paris</span></p>
+        <p><strong>Téléphone :</strong> <span id="info-telephone">+33 1 23 45 67 89</span></p>
+        <p><strong>Email :</strong> <span id="info-email">contact@emilesono.fr</span></p>
+        <p><strong>Horaires :</strong> <span id="info-horaires">Mardi au Samedi, 10h00 - 19h00</span></p>
+      </div>
+
+      <div class="form-box">
+        <form id="form-reservation">
+          <div class="form-group">
+            <label for="nom">Nom complet</label>
+            <input type="text" id="nom" name="from_name" required placeholder="Votre nom et prénom">
+          </div>
+          <div class="form-group">
+            <label for="email">Adresse Email</label>
+            <input type="email" id="email" name="reply_to" required placeholder="votre.email@exemple.com">
+          </div>
+          <div class="form-group">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="phone" placeholder="Votre numéro de téléphone">
+          </div>
+          <div class="form-group">
+            <label for="demande">Type de demande</label>
+            <select id="demande" name="request_type">
+              <option value="Vente">Achat d'un instrument</option>
+              <option value="Location">Location d'un instrument</option>
+              <option value="Essai">Demande d'essai / Renseignement</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="instrument">Instrument concerné</label>
+            <input type="text" id="instrument" name="instrument" placeholder="Ex: Guitare Fender Stratocaster...">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Précisez la durée souhaitée ou vos questions..."></textarea>
+          </div>
+          <div class="form-group" style="display: flex; align-items: flex-start; gap: 0.6rem;">
+            <input type="checkbox" id="consentement" required style="width: auto; margin-top: 0.3rem;">
+            <label for="consentement" style="font-weight: 400; font-size: 0.88rem; color: var(--muted);">
+              J'accepte que mes informations soient utilisées pour traiter ma demande de réservation conformément à la <a href="infos.html#confidentialite" style="color: var(--gold-dark); text-decoration: underline;">politique de confidentialité</a>.
+            </label>
+          </div>
+          <button type="submit" id="btn-submit" class="btn btn-gold" style="width: 100%;">Envoyer ma demande</button>
+          <p id="statut-envoi" style="margin-top: 1rem; font-weight: 600; text-align: center;"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Emile Sono</strong> — Vente & Location d'Instruments de Musique et Sonorisation</p>
+    <p class="footer-links">
+      <a href="infos.html#mentions-legales">Mentions légales</a> •
+      <a href="infos.html#confidentialite">Politique de confidentialité</a> •
+      <a href="infos.html#conditions">Conditions de vente & location</a>
+    </p>
+    <p>© 2026 Emile Sono. Tous droits réservés.</p>
+  </footer>
+
+  <script src="catalogue.js"></script>
+  <script>
+    if (typeof INFOS_SITE !== "undefined") {
+      document.getElementById("info-adresse").textContent = INFOS_SITE.adresse;
+      document.getElementById("info-telephone").textContent = INFOS_SITE.telephone;
+      document.getElementById("info-email").textContent = INFOS_SITE.email;
+      document.getElementById("info-horaires").textContent = INFOS_SITE.horaires;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("instrument")) {
+      document.getElementById("instrument").value = params.get("instrument");
+    }
+    if (params.get("mode") && params.get("mode").toLowerCase().includes("location")) {
+      document.getElementById("demande").value = "Location";
+    }
+
+    const SERVICE_ID = "service_pverexp";
+    const TEMPLATE_ADMIN_ID = "template_7nch5bc";
+    const TEMPLATE_CLIENT_ID = "template_j7qsxf8";
+
+    const form = document.getElementById("form-reservation");
+    const statut = document.getElementById("statut-envoi");
+    const btnSubmit = document.getElementById("btn-submit");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Envoi en cours...";
+      statut.textContent = "";
+
+      const donneesFormulaire = {
+        from_name: document.getElementById("nom").value,
+        reply_to: document.getElementById("email").value,
+        to_email: document.getElementById("email").value,
+        phone: document.getElementById("telephone").value,
+        request_type: document.getElementById("demande").value,
+        instrument: document.getElementById("instrument").value,
+        message: document.getElementById("message").value
+      };
+
+      Promise.all([
+        emailjs.send(SERVICE_ID, TEMPLATE_ADMIN_ID, donneesFormulaire),
+        emailjs.send(SERVICE_ID, TEMPLATE_CLIENT_ID, donneesFormulaire)
+      ])
+      .then(() => {
+        statut.style.color = "#1b7a3d";
+        statut.textContent = "Merci ! Votre réservation a bien été envoyée et un e-mail de confirmation vient de vous être adressé.";
+        form.reset();
+      })
+      .catch((error) => {
+        console.error("Erreur EmailJS :", error);
+        statut.style.color = "#b3261e";
+        statut.textContent = "Une erreur est survenue lors de l'envoi. Vérifiez votre connexion ou réessayez.";
+      })
+      .finally(() => {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Envoyer ma demande";
+      });
+    });
+  </script>
+</body>
+</html>
