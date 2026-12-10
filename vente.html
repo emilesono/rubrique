@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instruments à Vendre | Guitares, Saxophones, Amplis — Emile Sono</title>
+  <meta name="description" content="Achetez votre guitare électrique ou acoustique, saxophone ou amplificateur chez Emile Sono. Réservation directe en ligne.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Emile <span>Sono</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="vente.html" class="active">Vente</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="cours.html">Conseils & Démos</a></li>
+          <li><a href="contact.html">Contact & Réservation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-title">
+      <h1>Instruments & Amplificateurs à Vendre</h1>
+      <p>Filtrez par catégorie et cliquez sur « Réserver » pour bloquer votre instrument</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-cat="Tous">Tout le catalogue</button>
+      <button class="filter-btn" data-cat="Guitares">Guitares (+50)</button>
+      <button class="filter-btn" data-cat="Saxophones">Saxophones (10)</button>
+      <button class="filter-btn" data-cat="Amplificateurs">Amplificateurs (20)</button>
+    </div>
+
+    <div id="grille-vente" class="grid"></div>
+  </main>
+
+  <footer>
+    <p><strong>Emile Sono</strong> — Vente & Location d'Instruments de Musique et Sonorisation</p>
+    <p class="footer-links">
+      <a href="infos.html#mentions-legales">Mentions légales</a> •
+      <a href="infos.html#confidentialite">Politique de confidentialité</a> •
+      <a href="infos.html#conditions">Conditions de vente & location</a>
+    </p>
+    <p>© 2026 Emile Sono. Tous droits réservés.</p>
+  </footer>
+
+  <script src="catalogue.js"></script>
+  <script src="app.js"></script>
+  <script>
+    afficherCatalogue("grille-vente", "vente");
+    initialiserFiltres("grille-vente", "vente");
+  </script>
+</body>
+</html>
